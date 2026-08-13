@@ -55,18 +55,14 @@ export interface Scooter {
 }
 
 export interface Enquiry {
-  id: string;
-  scooter_id?: string;
-  scooter_brand?: string;
-  scooter_model?: string;
-  customer_name: string;
+  id?: string;
+  full_name: string;
   phone: string;
   email: string;
-  message: string;
-  status: EnquiryStatus;
-  created_at: string;
-  updated_at: string;
+  message?: string;
+  created_at?: string;
 }
+
 
 export interface BusinessSettings {
   id: string;

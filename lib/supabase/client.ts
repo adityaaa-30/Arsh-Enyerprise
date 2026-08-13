@@ -44,17 +44,6 @@ function setLocalData<T>(key: string, data: T): void {
 
 // ------------------- SCOOTERS API -------------------
 export async function getScooters(): Promise<Scooter[]> {
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('scooters')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (!error && data) return data as Scooter[];
-    } catch (e) {
-      console.warn('Supabase query error, falling back to local dataset', e);
-    }
-  }
   return getLocalData<Scooter[]>(STORAGE_KEY_SCOOTERS, INITIAL_SCOOTERS);
 }
 
@@ -72,26 +61,6 @@ export async function saveScooter(scooterData: Partial<Scooter>): Promise<Scoote
   const isNew = !scooterData.id;
   const now = new Date().toISOString();
 
-  if (isSupabaseConfigured && supabase) {
-    if (isNew) {
-      const { data, error } = await supabase
-        .from('scooters')
-        .insert([{ ...scooterData, created_at: now, updated_at: now }])
-        .select()
-        .single();
-      if (!error && data) return data as Scooter;
-    } else {
-      const { data, error } = await supabase
-        .from('scooters')
-        .update({ ...scooterData, updated_at: now })
-        .eq('id', scooterData.id)
-        .select()
-        .single();
-      if (!error && data) return data as Scooter;
-    }
-  }
-
-  // Local fallback execution
   const current = getLocalData<Scooter[]>(STORAGE_KEY_SCOOTERS, INITIAL_SCOOTERS);
   if (isNew) {
     const newScooter: Scooter = {
@@ -140,10 +109,6 @@ export async function saveScooter(scooterData: Partial<Scooter>): Promise<Scoote
 }
 
 export async function deleteScooter(id: string): Promise<boolean> {
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from('scooters').delete().eq('id', id);
-    if (!error) return true;
-  }
   const current = getLocalData<Scooter[]>(STORAGE_KEY_SCOOTERS, INITIAL_SCOOTERS);
   const updated = current.filter((s) => s.id !== id);
   setLocalData(STORAGE_KEY_SCOOTERS, updated);
@@ -175,39 +140,12 @@ export async function duplicateScooter(id: string): Promise<Scooter> {
 
 // ------------------- BRANDS API -------------------
 export async function getBrands(): Promise<Brand[]> {
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase.from('brands').select('*').order('name');
-      if (!error && data) return data as Brand[];
-    } catch (e) {
-      console.warn('Supabase query error, fallback to local', e);
-    }
-  }
   return getLocalData<Brand[]>(STORAGE_KEY_BRANDS, INITIAL_BRANDS);
 }
 
 export async function saveBrand(brandData: Partial<Brand>): Promise<Brand> {
   const isNew = !brandData.id;
   const now = new Date().toISOString();
-
-  if (isSupabaseConfigured && supabase) {
-    if (isNew) {
-      const { data, error } = await supabase
-        .from('brands')
-        .insert([{ ...brandData, created_at: now }])
-        .select()
-        .single();
-      if (!error && data) return data as Brand;
-    } else {
-      const { data, error } = await supabase
-        .from('brands')
-        .update(brandData)
-        .eq('id', brandData.id)
-        .select()
-        .single();
-      if (!error && data) return data as Brand;
-    }
-  }
 
   const current = getLocalData<Brand[]>(STORAGE_KEY_BRANDS, INITIAL_BRANDS);
   if (isNew) {
@@ -227,10 +165,6 @@ export async function saveBrand(brandData: Partial<Brand>): Promise<Brand> {
 }
 
 export async function deleteBrand(id: string): Promise<boolean> {
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from('brands').delete().eq('id', id);
-    if (!error) return true;
-  }
   const current = getLocalData<Brand[]>(STORAGE_KEY_BRANDS, INITIAL_BRANDS);
   setLocalData(
     STORAGE_KEY_BRANDS,
@@ -242,45 +176,63 @@ export async function deleteBrand(id: string): Promise<boolean> {
 // ------------------- ENQUIRIES API -------------------
 export async function getEnquiries(): Promise<Enquiry[]> {
   if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase.from('enquiries').select('*').order('created_at', { ascending: false });
-      if (!error && data) return data as Enquiry[];
-    } catch (e) {
-      console.warn('Supabase query error', e);
+    const { data, error } = await supabase.from('enquiries').select('*').order('created_at', { ascending: false });
+    if (error) {
+      console.error('Supabase getEnquiries error:', error);
+      throw new Error('Failed to load enquiries.');
     }
+    if (data) return data as Enquiry[];
   }
   return getLocalData<Enquiry[]>(STORAGE_KEY_ENQUIRIES, INITIAL_ENQUIRIES);
 }
 
-export async function createEnquiry(enquiryData: Omit<Enquiry, 'id' | 'status' | 'created_at' | 'updated_at'>): Promise<Enquiry> {
+export async function createEnquiry(enquiryData: Omit<Enquiry, 'id' | 'created_at'>): Promise<Enquiry> {
   const now = new Date().toISOString();
 
   if (isSupabaseConfigured && supabase) {
     const { data, error } = await supabase
       .from('enquiries')
-      .insert([{ ...enquiryData, status: 'NEW', created_at: now, updated_at: now }])
+      .insert([{
+        full_name: enquiryData.full_name,
+        phone: enquiryData.phone,
+        email: enquiryData.email,
+        message: enquiryData.message || '',
+        created_at: now
+      }])
       .select()
       .single();
-    if (!error && data) return data as Enquiry;
+
+    if (error) {
+      console.error('Supabase createEnquiry error:', error);
+      throw new Error('Failed to submit enquiry.');
+    }
+
+    if (data) return data as Enquiry;
+  } else {
+    console.warn('⚠️ Supabase environment variables are missing or dev server was not restarted after modifying .env.local! Falling back to local storage.');
   }
 
   const current = getLocalData<Enquiry[]>(STORAGE_KEY_ENQUIRIES, INITIAL_ENQUIRIES);
   const newEnquiry: Enquiry = {
     ...enquiryData,
     id: 'enquiry_' + Date.now(),
-    status: 'NEW',
     created_at: now,
-    updated_at: now,
   };
   setLocalData(STORAGE_KEY_ENQUIRIES, [newEnquiry, ...current]);
   return newEnquiry;
 }
 
+
+
 export async function updateEnquiryStatus(id: string, status: EnquiryStatus): Promise<boolean> {
   const now = new Date().toISOString();
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase.from('enquiries').update({ status, updated_at: now }).eq('id', id);
-    if (!error) return true;
+    if (error) {
+      console.error('Supabase updateEnquiryStatus error:', error);
+      throw new Error('Failed to update enquiry status.');
+    }
+    return true;
   }
   const current = getLocalData<Enquiry[]>(STORAGE_KEY_ENQUIRIES, INITIAL_ENQUIRIES);
   const updated = current.map((e) => (e.id === id ? { ...e, status, updated_at: now } : e));
@@ -290,29 +242,11 @@ export async function updateEnquiryStatus(id: string, status: EnquiryStatus): Pr
 
 // ------------------- SETTINGS API -------------------
 export async function getSettings(): Promise<BusinessSettings> {
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase.from('settings').select('*').single();
-      if (!error && data) return data as BusinessSettings;
-    } catch (e) {
-      console.warn('Supabase settings query error', e);
-    }
-  }
   return getLocalData<BusinessSettings>(STORAGE_KEY_SETTINGS, INITIAL_SETTINGS);
 }
 
 export async function updateSettings(newSettings: Partial<BusinessSettings>): Promise<BusinessSettings> {
   const now = new Date().toISOString();
-
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from('settings')
-      .update({ ...newSettings, updated_at: now })
-      .eq('id', newSettings.id || 'st1')
-      .select()
-      .single();
-    if (!error && data) return data as BusinessSettings;
-  }
 
   const current = getLocalData<BusinessSettings>(STORAGE_KEY_SETTINGS, INITIAL_SETTINGS);
   const updated = { ...current, ...newSettings, updated_at: now };

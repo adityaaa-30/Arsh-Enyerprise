@@ -43,7 +43,7 @@ export function ScooterFilters({
           placeholder="SEARCH BY BRAND OR MODEL (E.G. OLA, ATHER, TVS)..."
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full bg-softgrey/60 border border-slate-200 pl-11 pr-4 py-3 text-xs font-display font-medium tracking-wide text-darktext placeholder-slate-400 focus:outline-none focus:border-blue-brand transition-colors uppercase"
+          className="w-full bg-softgrey/60 border border-slate-200 pl-11 pr-4 py-3 text-xs font-display font-medium tracking-wide text-darktext placeholder-slate-400 focus:outline-none focus:border-brand-blue transition-colors uppercase"
         />
         {searchTerm && (
           <button
@@ -65,7 +65,7 @@ export function ScooterFilters({
           <select
             value={selectedBrand}
             onChange={(e) => onBrandChange(e.target.value)}
-            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-blue-brand"
+            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-brand-blue"
           >
             <option value="">ALL BRANDS</option>
             {brands.map((b) => (
@@ -84,7 +84,7 @@ export function ScooterFilters({
           <select
             value={stockFilter}
             onChange={(e) => onStockChange(e.target.value)}
-            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-blue-brand"
+            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-brand-blue"
           >
             <option value="ALL">ALL VEHICLES</option>
             <option value="AVAILABLE">IN STOCK ONLY</option>
@@ -100,7 +100,7 @@ export function ScooterFilters({
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value)}
-            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-blue-brand"
+            className="w-full bg-softgrey/60 border border-slate-200 px-3 py-2.5 text-xs font-display font-medium uppercase text-darktext focus:outline-none focus:border-brand-blue"
           >
             <option value="newest">NEWEST ARRIVALS</option>
             <option value="price_low">PRICE: LOW TO HIGH</option>
@@ -112,7 +112,7 @@ export function ScooterFilters({
         <div>
           <div className="flex items-center justify-between eyebrow text-[10px] text-slate-500 mb-2">
             <span>MAX PRICE</span>
-            <span className="text-blue-brand font-bold font-display">₹{maxPrice.toLocaleString('en-IN')}</span>
+            <span className="text-brand-blue font-bold font-display">₹{maxPrice.toLocaleString('en-IN')}</span>
           </div>
           <input
             type="range"
@@ -121,7 +121,7 @@ export function ScooterFilters({
             step={5000}
             value={maxPrice}
             onChange={(e) => onPriceChange(Number(e.target.value))}
-            className="w-full accent-blue-brand cursor-pointer mt-2"
+            className="w-full accent-brand-blue cursor-pointer mt-2"
           />
         </div>
       </div>
@@ -129,7 +129,7 @@ export function ScooterFilters({
       {/* Footer info bar */}
       <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-display">
         <span className="text-slate-400 flex items-center gap-1.5 text-[10px] uppercase tracking-wider">
-          <Filter className="w-3.5 h-3.5 text-blue-brand" />
+          <Filter className="w-3.5 h-3.5 text-brand-blue" />
           FILTER INVENTORY DYNAMICALLY
         </span>
         <button

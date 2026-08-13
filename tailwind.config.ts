@@ -22,6 +22,8 @@ const config: Config = {
           navy: "#07111F",
           slate: "#64748B",
         },
+        navy: "#07111F",
+        darkblue: "#0D1B34",
         offwhite: "#F8FAFC",
         iceblue: "#EEF4F8",
         softmint: "#F3F7F5",

@@ -253,28 +253,19 @@ export const INITIAL_SETTINGS: BusinessSettings = {
 export const INITIAL_ENQUIRIES: Enquiry[] = [
   {
     id: 'e1',
-    scooter_id: 's1',
-    scooter_brand: 'OLA Electric',
-    scooter_model: 'S1 Pro Gen 2',
-    customer_name: 'Rajesh Sharma',
+    full_name: 'Rajesh Sharma',
     phone: '+91 98301 11223',
     email: 'rajesh.sharma@gmail.com',
     message: 'Interested in test ride for OLA S1 Pro and financing options available in Kolkata.',
-    status: 'NEW',
     created_at: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(),
-    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(),
   },
   {
     id: 'e2',
-    scooter_id: 's2',
-    scooter_brand: 'Ather Energy',
-    scooter_model: '450X Apex Edition',
-    customer_name: 'Priya Mukherjee',
+    full_name: 'Priya Mukherjee',
     phone: '+91 98740 55443',
     email: 'priya.m@yahoo.com',
     message: 'Do you have ready stock for Ather 450X in Space Grey colour? What is the on-road price?',
-    status: 'CONTACTED',
     created_at: new Date(Date.now() - 1000 * 60 * 60 * 28).toISOString(),
-    updated_at: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
   }
 ];
+

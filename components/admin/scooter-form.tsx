@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { getBrands, saveScooter, uploadScooterImage, deleteScooterImage } from '@/lib/supabase/client';
 import { Scooter, Brand, StockStatus, ScooterSpec } from '@/lib/supabase/types';
 import { slugify } from '@/lib/utils';
@@ -15,7 +14,6 @@ import {
   Plus,
   Trash2,
   Save,
-  ArrowLeft,
   CheckCircle2,
   UploadCloud,
   X,
@@ -126,8 +124,8 @@ export function ScooterForm({ initialData, isEdit = false }: ScooterFormProps) {
   // Upload state
   const [uploadingMain, setUploadingMain] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
-  const mainImageInputRef = React.useRef<HTMLInputElement>(null);
-  const galleryInputRef = React.useRef<HTMLInputElement>(null);
+  const mainImageInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     getBrands().then((data) => {

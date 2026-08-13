@@ -47,14 +47,14 @@ export function BrandStorySection() {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2.5">
             <span className="w-6 md:w-8 h-[2px] bg-brand-green" />
-            <span className="eyebrow text-slate-500 text-[10px] md:text-xs">DISCOVER THE DIFFERENCE</span>
+            <span className="eyebrow text-darktext font-extrabold text-[10px] md:text-xs tracking-widest">DISCOVER THE DIFFERENCE</span>
           </div>
           <h2 className="font-display text-3xl sm:text-5xl lg:text-display-xl font-bold tracking-tight uppercase text-darktext leading-[0.98]">
             <span className="block md:inline">MORE THAN </span>
             <span className="block md:inline text-brand-blue">JUST </span>
             <span className="block md:inline">A RIDE.</span>
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed font-normal pt-1">
+          <p className="text-slate-800 text-sm sm:text-base md:text-lg leading-relaxed font-medium pt-1">
             Arsh Enterprise brings Kolkata the finest multi-brand electric two-wheelers. We combine transparent pricing, certified technical specifications, and end-to-end customer support.
           </p>
         </div>
@@ -66,20 +66,20 @@ export function BrandStorySection() {
             return (
               <div
                 key={item.num}
-                className="bg-offwhite border border-slate-200/90 rounded-xl p-6 space-y-4 flex flex-col justify-between group hover:border-brand-blue transition-all duration-300 shadow-card-light"
+                className="bg-offwhite border border-slate-300 rounded-xl p-6 space-y-4 flex flex-col justify-between group hover:border-brand-blue transition-all duration-300 shadow-card-light"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-slate-400">
-                    <span className="font-display text-xs font-bold text-brand-blue">{item.num}</span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-xs font-black text-brand-blue">{item.num}</span>
                     <IconComponent className="w-5 h-5 text-brand-blue group-hover:text-brand-green transition-colors" />
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-display text-xl font-bold uppercase text-darktext tracking-wide">
                       {item.title}
                     </h3>
-                    <p className="eyebrow text-[9px] text-slate-500">{item.subtitle}</p>
+                    <p className="eyebrow text-[10px] text-brand-blue font-bold">{item.subtitle}</p>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
+                  <p className="text-xs text-slate-800 font-medium leading-relaxed pt-2 border-t border-slate-300">
                     {item.description}
                   </p>
                 </div>

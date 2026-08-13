@@ -81,7 +81,6 @@ export default function ScootersPage() {
 
   return (
     <div className="min-h-screen bg-offwhite text-darktext">
-      {/* 1. Header (Bright Light-Blue Gradient section) */}
       <section className="bg-gradient-to-b from-white via-slate-50 to-blue-50/40 text-darktext pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-3">
@@ -97,11 +96,8 @@ export default function ScootersPage() {
         </div>
       </section>
 
-      {/* 2. Main Catalogue & Filters */}
       <section className="py-16 px-6 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-8">
-          
-          {/* Filter Bar */}
           <ScooterFilters
             brands={brands}
             searchTerm={searchTerm}

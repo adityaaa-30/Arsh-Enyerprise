@@ -41,7 +41,7 @@ export function ScooterGallery({ mainImage, galleryImages = [], alt }: ScooterGa
         {/* Lightbox Zoom Button */}
         <button
           onClick={() => setLightboxOpen(true)}
-          className="absolute top-4 right-4 p-2.5 bg-navy text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-blue-brand"
+          className="absolute top-4 right-4 p-2.5 bg-navy text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-brand-blue"
           aria-label="Expand image fullscreen"
         >
           <Maximize2 className="w-4 h-4" />
@@ -75,7 +75,7 @@ export function ScooterGallery({ mainImage, galleryImages = [], alt }: ScooterGa
               onClick={() => setSelectedIndex(idx)}
               className={`relative w-20 h-16 bg-white border transition-all shrink-0 p-1 ${
                 selectedIndex === idx
-                  ? 'border-blue-brand ring-1 ring-blue-brand opacity-100'
+                  ? 'border-brand-blue ring-1 ring-brand-blue opacity-100'
                   : 'border-slate-200 opacity-60 hover:opacity-100'
               }`}
             >
