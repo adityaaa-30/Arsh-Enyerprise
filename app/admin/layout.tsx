@@ -5,6 +5,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import { ShieldAlert } from 'lucide-react';
 
+import { supabase } from '@/lib/supabase/client';
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -20,16 +22,57 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       return;
     }
 
-    if (typeof window !== 'undefined') {
-      const loggedIn = localStorage.getItem('arsh_admin_logged_in');
-      if (loggedIn === 'true') {
-        setIsAuthenticated(true);
-      } else {
+    let subscription: { unsubscribe: () => void } | null = null;
+
+    const checkSession = async () => {
+      try {
+        if (!supabase) {
+          setIsAuthenticated(false);
+          setCheckingAuth(false);
+          router.push('/admin/login');
+          return;
+        }
+
+        const { data: { session } } = await supabase.auth.getSession();
+        const isAdmin = session?.user?.app_metadata?.role === 'admin';
+
+        if (session && isAdmin) {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+          router.push('/admin/login');
+        }
+      } catch (err) {
+        console.error('Error checking auth session:', err);
         setIsAuthenticated(false);
         router.push('/admin/login');
+      } finally {
+        setCheckingAuth(false);
       }
-      setCheckingAuth(false);
+    };
+
+    checkSession();
+
+    if (supabase) {
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        const isAdmin = session?.user?.app_metadata?.role === 'admin';
+        if (session && isAdmin) {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+          if (!isLoginPage) {
+            router.push('/admin/login');
+          }
+        }
+      });
+      subscription = data.subscription;
     }
+
+    return () => {
+      if (subscription) {
+        subscription.unsubscribe();
+      }
+    };
   }, [pathname, isLoginPage, router]);
 
   if (isLoginPage) {

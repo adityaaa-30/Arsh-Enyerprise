@@ -19,30 +19,30 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     try {
-      if (supabase) {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (!error) {
-          if (typeof window !== 'undefined') {
-            localStorage.setItem('arsh_admin_logged_in', 'true');
-          }
-          showToast('Welcome back, Admin!', 'success');
-          router.push('/admin');
-          return;
-        }
+      if (!supabase) {
+        showToast('Authentication service is not configured. Contact administrator.', 'error');
+        return;
       }
 
-      if (email.length > 0 && password.length > 0) {
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('arsh_admin_logged_in', 'true');
-        }
-        showToast('Admin access authorized.', 'success');
-        router.push('/admin');
-      } else {
-        showToast('Please enter admin credentials.', 'error');
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) {
+        showToast(error.message || 'Invalid email or password.', 'error');
+        return;
       }
+
+      const isAdmin = data.session?.user?.app_metadata?.role === 'admin';
+      if (!isAdmin) {
+        await supabase.auth.signOut();
+        showToast('Authentication failed. Invalid administrator credentials.', 'error');
+        return;
+      }
+
+      showToast('Welcome back, Admin!', 'success');
+      router.push('/admin');
     } catch (err) {
       console.error(err);
       showToast('Authentication failed. Check email and password.', 'error');

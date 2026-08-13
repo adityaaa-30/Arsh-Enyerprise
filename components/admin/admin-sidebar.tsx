@@ -16,6 +16,8 @@ import {
   PlusCircle,
 } from 'lucide-react';
 
+import { supabase } from '@/lib/supabase/client';
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -28,11 +30,19 @@ export function AdminSidebar() {
     { name: 'Business Settings', href: '/admin/settings', icon: Settings },
   ];
 
-  const handleLogout = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('arsh_admin_logged_in');
+  const handleLogout = async () => {
+    try {
+      if (supabase) {
+        await supabase.auth.signOut();
+      }
+    } catch (err) {
+      console.error('Error signing out:', err);
+    } finally {
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('arsh_admin_logged_in');
+      }
+      router.push('/admin/login');
     }
-    router.push('/admin/login');
   };
 
   return (
