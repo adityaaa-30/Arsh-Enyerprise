@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50">
+  <rect width="200" height="50" rx="8" fill="#0B0F17"/>
+  <path d="M25 10L35 15V25C35 32 30 37 25 39C20 37 15 32 15 25V15L25 10Z" fill="#0F172A" stroke="#00E676" stroke-width="1.5"/>
+  <path d="M26 14L18 24H25L23 33L31 22H24L26 14Z" fill="#00E676"/>
+  <text x="45" y="27" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#FFFFFF">ARSH</text>
+  <text x="98" y="27" font-family="Inter, sans-serif" font-weight="800" font-size="18" fill="#00E676">ENTERPRISE</text>
+  <text x="45" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="8" fill="#94A3B8" letter-spacing="1.5">ELECTRIC VEHICLES</text>
+</svg>
