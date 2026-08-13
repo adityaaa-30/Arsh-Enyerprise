@@ -93,12 +93,12 @@ export default function AdminBrandsPage() {
   return (
     <div className="space-y-8 pb-16">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9E2EC] pb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0F1B35]">
             Scooter Brands Management
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-medium">
             Add or edit manufacturers available in your dealership (OLA, Ather, TVS, Chetak, etc.).
           </p>
         </div>
@@ -106,13 +106,13 @@ export default function AdminBrandsPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={loadBrands}
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+            className="p-2.5 rounded-xl bg-white border border-[#D9E2EC] text-[#64748B] hover:text-[#0F1B35] shadow-sm"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
           <button
             onClick={handleOpenAdd}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-green to-emerald-500 text-brand-dark font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-glow hover:brightness-110"
+            className="inline-flex items-center gap-2 bg-[#42C95A] hover:bg-[#3bb850] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>+ Add New Brand</span>
@@ -121,37 +121,45 @@ export default function AdminBrandsPage() {
       </div>
 
       {/* Brands Table */}
-      <div className="bg-brand-card/90 border border-slate-800 rounded-3xl overflow-hidden shadow-xl max-w-4xl">
+      <div className="bg-white border border-[#D9E2EC] rounded-3xl overflow-hidden shadow-sm max-w-4xl">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
-              <th className="p-4">Brand Name</th>
+            <tr className="bg-[#17233F] text-white font-extrabold uppercase tracking-wider">
+              <th className="p-4 pl-6">Brand Name</th>
               <th className="p-4">Logo URL</th>
-              <th className="p-4 text-right">Actions</th>
+              <th className="p-4 text-right pr-6">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80">
-            {brands.length > 0 ? (
+          <tbody className="divide-y divide-[#D9E2EC]">
+            {loading ? (
+              <tr>
+                <td colSpan={3} className="p-12 text-center text-[#64748B]">
+                  Loading Brands...
+                </td>
+              </tr>
+            ) : brands.length > 0 ? (
               brands.map((b) => (
-                <tr key={b.id} className="hover:bg-slate-900/40 transition-colors">
-                  <td className="p-4 font-bold text-white text-sm flex items-center gap-2">
-                    <Tag className="w-4 h-4 text-brand-green" />
+                <tr key={b.id} className="hover:bg-[#F8FAFC] transition-colors">
+                  <td className="p-4 pl-6 font-extrabold text-[#0F1B35] text-sm flex items-center gap-2">
+                    <Tag className="w-4 h-4 text-[#42C95A]" />
                     <span>{b.name}</span>
                   </td>
-                  <td className="p-4 text-slate-400 font-mono text-[11px] truncate max-w-xs">
+                  <td className="p-4 text-[#1769D2] font-mono text-[11px] truncate max-w-xs">
                     {b.logo || 'No logo image set'}
                   </td>
-                  <td className="p-4 text-right">
+                  <td className="p-4 text-right pr-6">
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleOpenEdit(b)}
-                        className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-brand-green hover:text-brand-dark transition-colors"
+                        className="p-2 rounded-lg bg-[#0F1B35] text-white hover:bg-[#1E293B] transition-colors"
+                        title="Edit Brand"
                       >
                         <Edit className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => handleDelete(b.id, b.name)}
-                        className="p-2 rounded-lg bg-slate-800 text-slate-400 hover:bg-rose-600 hover:text-white transition-colors"
+                        className="p-2 rounded-lg bg-[#0F1B35] text-rose-400 hover:bg-rose-600 hover:text-white transition-colors"
+                        title="Delete Brand"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -161,7 +169,7 @@ export default function AdminBrandsPage() {
               ))
             ) : (
               <tr>
-                <td colSpan={3} className="p-8 text-center text-slate-500">
+                <td colSpan={3} className="p-12 text-center text-[#64748B]">
                   No brands created yet.
                 </td>
               </tr>
@@ -172,27 +180,27 @@ export default function AdminBrandsPage() {
 
       {/* Add / Edit Brand Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="bg-brand-card border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-6 text-white relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in">
+          <div className="bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-6 text-[#0F1B35] relative shadow-xl">
             <button
               onClick={() => setModalOpen(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white"
+              className="absolute top-4 right-4 p-2 text-[#64748B] hover:text-[#0F1B35]"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <h3 className="text-xl font-bold">
+              <h3 className="text-xl font-extrabold">
                 {editingBrand ? 'Edit Brand' : 'Add New Brand'}
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-[#64748B] mt-1 font-medium">
                 Enter manufacturer details for scooter inventory categorization.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-[#334155] mb-1">
                   Brand Name *
                 </label>
                 <input
@@ -201,12 +209,12 @@ export default function AdminBrandsPage() {
                   placeholder="e.g. OLA Electric"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-green"
+                  className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#0F1B35] font-semibold focus:outline-none focus:border-[#42C95A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-[#334155] mb-1">
                   Logo URL (Optional)
                 </label>
                 <input
@@ -214,7 +222,7 @@ export default function AdminBrandsPage() {
                   placeholder="https://images.unsplash.com/..."
                   value={formData.logo}
                   onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-green"
+                  className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-2.5 text-sm text-[#0F1B35] font-mono focus:outline-none focus:border-[#42C95A]"
                 />
               </div>
 
@@ -222,13 +230,13 @@ export default function AdminBrandsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="w-1/2 bg-slate-900 text-slate-300 font-bold text-xs py-3 rounded-xl border border-slate-800"
+                  className="w-1/2 bg-slate-100 hover:bg-slate-200 text-[#0F1B35] font-bold text-xs py-3 rounded-xl border border-[#D9E2EC]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="w-1/2 bg-brand-green text-brand-dark font-extrabold text-xs py-3 rounded-xl shadow-glow hover:brightness-110"
+                  className="w-1/2 bg-[#42C95A] hover:bg-[#3bb850] text-white font-extrabold text-xs py-3 rounded-xl shadow-sm transition-all"
                 >
                   Save Brand
                 </button>

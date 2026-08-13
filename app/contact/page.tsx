@@ -50,16 +50,16 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-offwhite text-darktext">
       {/* 1. Header (Deep Navy section) */}
-      <section className="bg-navy text-white pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-800">
+      <section className="bg-gradient-to-b from-white via-slate-50 to-blue-50/40 text-darktext pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-green-brand" />
-            <span className="eyebrow text-slate-400">CONNECT WITH US</span>
+            <span className="w-8 h-[2px] bg-brand-green" />
+            <span className="eyebrow text-slate-500">CONNECT WITH US</span>
           </div>
-          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-white">
+          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-darktext">
             GET IN TOUCH.
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl font-normal">
+          <p className="text-slate-600 text-base sm:text-lg max-w-2xl font-normal leading-relaxed">
             Have questions regarding electric scooter models, certified battery range, test ride scheduling, or on-road pricing in Kolkata? Contact our showroom team.
           </p>
         </div>
@@ -136,7 +136,7 @@ export default function ContactPage() {
               <div className="space-y-1">
                 <span className="eyebrow text-blue-brand text-[10px]">ONLINE FORM</span>
                 <h2 className="font-display text-2xl font-bold uppercase text-darktext">
-                  SEND AN ENQUIRY.
+                  GET IN TOUCH WITH US.
                 </h2>
               </div>
 
@@ -180,7 +180,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block eyebrow text-[10px] text-slate-500 mb-1.5">MESSAGE / ENQUIRY</label>
+                  <label className="block eyebrow text-[10px] text-slate-500 mb-1.5">YOUR MESSAGE</label>
                   <textarea
                     rows={4}
                     placeholder="ASK ABOUT TEST RIDE SLOTS, PRICE QUOTES, OR SCOOTER MODELS..."
@@ -200,7 +200,7 @@ export default function ContactPage() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>SUBMIT ENQUIRY</span>
+                      <span>SEND MESSAGE</span>
                     </>
                   )}
                 </button>

@@ -16,17 +16,16 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-offwhite text-darktext">
-      {/* 1. Header (Deep Navy section) */}
-      <section className="bg-navy text-white pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-800">
+      <section className="bg-gradient-to-b from-white via-slate-50 to-blue-50/40 text-darktext pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-green-brand" />
-            <span className="eyebrow text-slate-400">OUR MISSION</span>
+            <span className="w-8 h-[2px] bg-brand-green" />
+            <span className="eyebrow text-slate-500">OUR MISSION</span>
           </div>
-          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-white text-balance">
+          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-darktext text-balance">
             WE MAKE CHOOSING YOUR NEXT RIDE SIMPLE.
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl font-normal">
+          <p className="text-slate-600 text-base sm:text-lg max-w-2xl font-normal">
             Arsh Enterprise is Kolkata&apos;s trusted multi-brand electric two-wheeler dealership committed to transparent specs, certified battery ranges, and dedicated dealership service.
           </p>
         </div>

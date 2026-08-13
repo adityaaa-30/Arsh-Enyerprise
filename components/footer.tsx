@@ -76,7 +76,7 @@ export function Footer() {
           <span className="eyebrow text-slate-300 text-[10px] block">SHOWROOM CONTACT</span>
           <ul className="space-y-3 text-xs">
             <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-blue-light shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
               <span>{settings?.address || 'Main GT Road, Near Central Bus Terminus, Kolkata, WB'}</span>
             </li>
             <li className="flex items-center gap-2.5">

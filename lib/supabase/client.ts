@@ -319,3 +319,52 @@ export async function updateSettings(newSettings: Partial<BusinessSettings>): Pr
   setLocalData(STORAGE_KEY_SETTINGS, updated);
   return updated;
 }
+
+// ------------------- STORAGE: IMAGE UPLOAD -------------------
+
+/**
+ * Upload a scooter image file.
+ * - When Supabase is configured: uploads to the 'scooters' storage bucket and returns the public URL.
+ * - Local fallback: converts to a base64 data URL and returns it directly.
+ */
+export async function uploadScooterImage(file: File): Promise<string> {
+  if (isSupabaseConfigured && supabase) {
+    const ext = file.name.split('.').pop() || 'jpg';
+    const filename = `scooter_${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+    const { data, error } = await supabase.storage
+      .from('scooters')
+      .upload(filename, file, { cacheControl: '3600', upsert: false });
+
+    if (error) throw new Error(`Upload failed: ${error.message}`);
+
+    const { data: publicData } = supabase.storage.from('scooters').getPublicUrl(data.path);
+    return publicData.publicUrl;
+  }
+
+  // Local fallback: return base64 data URL
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Delete a scooter image from Supabase Storage.
+ * Only works when Supabase is configured; no-op in local mode.
+ */
+export async function deleteScooterImage(url: string): Promise<void> {
+  if (!isSupabaseConfigured || !supabase) return;
+  try {
+    // Extract the path after the bucket name in the URL
+    const marker = '/object/public/scooters/';
+    const idx = url.indexOf(marker);
+    if (idx === -1) return;
+    const path = url.slice(idx + marker.length);
+    await supabase.storage.from('scooters').remove([path]);
+  } catch (e) {
+    console.warn('Could not delete storage object:', e);
+  }
+}
+

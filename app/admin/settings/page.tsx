@@ -49,31 +49,31 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8 pb-16 max-w-4xl">
       {/* Header */}
-      <div className="border-b border-slate-800 pb-6">
-        <h1 className="text-2xl sm:text-3xl font-black text-white">
+      <div className="border-b border-[#D9E2EC] pb-6">
+        <h1 className="text-2xl sm:text-3xl font-black text-[#0F1B35]">
           Dealership Global Settings
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-medium">
           Update phone numbers, WhatsApp, showroom address, and maps location. The public website updates automatically.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* General Business Info */}
-        <div className="bg-brand-card/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <div className="w-10 h-10 rounded-xl bg-brand-green/10 text-brand-green border border-brand-green/30 flex items-center justify-center">
+        <div className="bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="flex items-center gap-3 border-b border-[#D9E2EC] pb-4">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#1769D2] border border-blue-100 flex items-center justify-center">
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Business Identity</h2>
-              <p className="text-xs text-slate-400">Public dealership title & description.</p>
+              <h2 className="text-xl font-extrabold text-[#0F1B35]">Business Identity</h2>
+              <p className="text-xs text-[#64748B]">Public dealership title & description.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#334155] mb-1.5">
                 Business Name *
               </label>
               <input
@@ -81,51 +81,51 @@ export default function AdminSettingsPage() {
                 required
                 value={formData.business_name}
                 onChange={(e) => setFormData({ ...formData, business_name: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] font-semibold focus:outline-none focus:border-[#42C95A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#334155] mb-1.5">
                 Logo Asset Path / URL
               </label>
               <input
                 type="text"
                 value={formData.logo_url}
                 onChange={(e) => setFormData({ ...formData, logo_url: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] font-mono focus:outline-none focus:border-[#42C95A]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#334155] mb-1.5">
               Dealership Description
             </label>
             <textarea
               rows={3}
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green resize-none"
+              className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] focus:outline-none focus:border-[#42C95A] resize-none"
             />
           </div>
         </div>
 
         {/* Contact Info */}
-        <div className="bg-brand-card/90 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-          <div className="flex items-center gap-3 border-b border-slate-800 pb-4">
-            <div className="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue border border-brand-blue/30 flex items-center justify-center">
+        <div className="bg-white border border-[#D9E2EC] rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="flex items-center gap-3 border-b border-[#D9E2EC] pb-4">
+            <div className="w-10 h-10 rounded-xl bg-green-50 text-[#42C95A] border border-green-100 flex items-center justify-center">
               <Phone className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Contact & WhatsApp Channels</h2>
-              <p className="text-xs text-slate-400">Phone numbers used for customer calls and WhatsApp CTA buttons.</p>
+              <h2 className="text-xl font-extrabold text-[#0F1B35]">Contact & WhatsApp Channels</h2>
+              <p className="text-xs text-[#64748B]">Phone numbers used for customer calls and WhatsApp CTA buttons.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#334155] mb-1.5">
                 Phone Number *
               </label>
               <input
@@ -133,12 +133,12 @@ export default function AdminSettingsPage() {
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] font-semibold focus:outline-none focus:border-[#42C95A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#334155] mb-1.5">
                 WhatsApp Number (Digits with country code) *
               </label>
               <input
@@ -147,12 +147,12 @@ export default function AdminSettingsPage() {
                 placeholder="919876543210"
                 value={formData.whatsapp}
                 onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-brand-green"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] font-mono focus:outline-none focus:border-[#42C95A]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#334155] mb-1.5">
                 Email Address *
               </label>
               <input
@@ -160,13 +160,13 @@ export default function AdminSettingsPage() {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green"
+                className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] font-semibold focus:outline-none focus:border-[#42C95A]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#334155] mb-1.5">
               Showroom Physical Address *
             </label>
             <input
@@ -174,12 +174,12 @@ export default function AdminSettingsPage() {
               required
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-green"
+              className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-sm text-[#0F1B35] focus:outline-none focus:border-[#42C95A]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#334155] mb-1.5">
               Google Maps Embed URL *
             </label>
             <input
@@ -187,7 +187,7 @@ export default function AdminSettingsPage() {
               required
               value={formData.maps_url}
               onChange={(e) => setFormData({ ...formData, maps_url: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-3 text-xs text-white font-mono focus:outline-none focus:border-brand-green"
+              className="w-full bg-white border border-[#D9E2EC] rounded-xl px-4 py-3 text-xs text-[#0F1B35] font-mono focus:outline-none focus:border-[#42C95A]"
             />
           </div>
         </div>
@@ -197,7 +197,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-green to-emerald-500 text-brand-dark font-extrabold text-sm px-8 py-3.5 rounded-xl shadow-glow hover:brightness-110 transition-all disabled:opacity-60"
+            className="inline-flex items-center gap-2 bg-[#42C95A] hover:bg-[#3bb850] text-white font-extrabold text-xs px-8 py-3.5 rounded-xl shadow-sm transition-all disabled:opacity-60"
           >
             <Save className="w-4 h-4" />
             <span>{loading ? 'Saving Settings...' : 'Save Settings'}</span>

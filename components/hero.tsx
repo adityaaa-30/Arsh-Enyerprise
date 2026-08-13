@@ -14,10 +14,12 @@ export function Hero() {
   const [featuredScooter, setFeaturedScooter] = useState<Scooter | null>(null);
 
   useEffect(() => {
-    getScooters().then((scooters) => {
-      const topScooter = scooters.find((s) => s.is_featured) || scooters[0];
-      if (topScooter) setFeaturedScooter(topScooter);
-    }).catch(console.error);
+    getScooters()
+      .then((scooters) => {
+        const topScooter = scooters.find((s) => s.featured || s.is_featured) || scooters[0];
+        if (topScooter) setFeaturedScooter(topScooter);
+      })
+      .catch(console.error);
   }, []);
 
   // GSAP Text & Image Reveal
@@ -30,47 +32,45 @@ export function Hero() {
       gsap.registerPlugin(ScrollTrigger);
 
       ctx = gsap.context(() => {
-        // Respect prefers-reduced-motion
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        // Headline words reveal animation
+        // Words reveal animation
         const words = headlineRef.current?.querySelectorAll('.hero-word');
         if (words && words.length > 0) {
           gsap.fromTo(
             words,
-            { opacity: 0, y: 40, filter: 'blur(10px)' },
+            { opacity: 0, y: 30, filter: 'blur(6px)' },
             {
               opacity: 1,
               y: 0,
               filter: 'blur(0px)',
-              duration: 1.1,
-              stagger: 0.12,
+              duration: 0.9,
+              stagger: 0.1,
               ease: 'power3.out',
-              delay: 0.2,
+              delay: 0.1,
             }
           );
         }
 
-        // Scooter image parallax & scale reveal
+        // Scooter image fade + float
         if (scooterImageRef.current) {
           gsap.fromTo(
             scooterImageRef.current,
-            { opacity: 0, scale: 0.9, y: 30 },
+            { opacity: 0, scale: 0.94, y: 15 },
             {
               opacity: 1,
               scale: 1,
               y: 0,
-              duration: 1.4,
+              duration: 1.1,
               ease: 'power2.out',
-              delay: 0.4,
+              delay: 0.25,
             }
           );
 
-          // Scroll parallax shrink on desktop
           if (window.innerWidth > 768) {
             gsap.to(scooterImageRef.current, {
-              yPercent: -15,
-              scale: 0.96,
+              yPercent: -10,
+              scale: 0.98,
               ease: 'none',
               scrollTrigger: {
                 trigger: containerRef.current,
@@ -90,116 +90,123 @@ export function Hero() {
   }, [featuredScooter]);
 
   const defaultHeroImage =
+    featuredScooter?.main_image ||
     featuredScooter?.images?.[0] ||
     'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=1200&q=80';
 
-  const defaultHeroModel = featuredScooter ? `${featuredScooter.brand_name} ${featuredScooter.model_name}` : 'OLA S1 PRO';
-  const defaultHeroRange = featuredScooter?.range_km ? `${featuredScooter.range_km} KM RANGE` : '195 KM RANGE';
-  const defaultHeroSpeed = featuredScooter?.top_speed_kmh ? `${featuredScooter.top_speed_kmh} KM/H` : '120 KM/H';
+  const defaultHeroModel = featuredScooter
+    ? `${featuredScooter.brand_name || ''} ${featuredScooter.model || featuredScooter.model_name || ''}`
+    : 'OLA S1 PRO';
+  const defaultHeroRange = featuredScooter?.range
+    ? `${featuredScooter.range}`
+    : '195 KM RANGE';
+  const defaultHeroSpeed = featuredScooter?.top_speed
+    ? `${featuredScooter.top_speed}`
+    : '120 KM/H';
 
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[92vh] lg:min-h-screen bg-navy text-white flex flex-col justify-between pt-28 pb-12 px-6 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative min-h-[90vh] lg:min-h-screen bg-gradient-to-b from-white via-slate-50/90 to-blue-50/40 text-darktext flex flex-col justify-between pt-24 md:pt-28 pb-8 md:pb-12 px-5 sm:px-8 lg:px-12 overflow-hidden border-b border-slate-200/80"
     >
-      {/* Background Lighting & Grid Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,rgba(23,78,166,0.25),transparent_60%)] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-brand/10 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+      {/* Soft Ambient Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,rgba(37,99,235,0.07),transparent_65%)] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-full md:w-1/2 h-full bg-gradient-to-b md:bg-gradient-to-l from-blue-50/50 to-transparent pointer-events-none" />
 
-      {/* Main Content Grid */}
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto z-10">
+      {/* Main Content Layout */}
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto z-10">
         
-        {/* Left Column: Editorial Typography & Actions */}
-        <div className="lg:col-span-6 space-y-8 text-left">
+        {/* Left Column: Typography & Actions */}
+        <div className="lg:col-span-6 space-y-6 md:space-y-8 text-left">
           
-          {/* Eyebrow Label */}
-          <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-green-brand" />
-            <span className="eyebrow text-slate-400">ARSH ENTERPRISE</span>
-            <span className="text-slate-600">•</span>
-            <span className="eyebrow text-slate-400">ELECTRIC MOBILITY</span>
+          {/* Eyebrow Badge */}
+          <div className="inline-flex items-center gap-2.5">
+            <span className="w-6 md:w-8 h-[2px] bg-brand-green" />
+            <span className="eyebrow text-slate-500 text-[10px] md:text-xs">ARSH ENTERPRISE</span>
+            <span className="text-slate-300">•</span>
+            <span className="eyebrow text-slate-500 text-[10px] md:text-xs">ELECTRIC MOBILITY</span>
           </div>
 
-          {/* Large Staggered Headline */}
+          {/* Dedicated Responsive Headline */}
           <h1
             ref={headlineRef}
-            className="font-display text-display-2xl font-bold tracking-tight text-white uppercase text-balance"
+            className="font-display text-4xl sm:text-6xl lg:text-display-2xl font-bold tracking-tight text-darktext uppercase leading-[0.98]"
           >
-            <span className="hero-word inline-block mr-[0.3em]">YOUR</span>
-            <span className="hero-word inline-block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 mr-[0.3em]">
-              NEXT
+            {/* Mobile 3-Line Composition */}
+            <span className="block md:inline">
+              <span className="hero-word inline-block mr-[0.25em]">RIDE</span>
+              <span className="hero-word inline-block text-brand-blue mr-[0.25em]">THE</span>
+              <span className="hero-word inline-block">FUTURE</span>
             </span>
-            <span className="hero-word inline-block mr-[0.3em]">RIDE</span>
-            <span className="hero-word inline-block text-blue-light mr-[0.3em]">
-              STARTS
+            <span className="block md:inline md:ml-[0.25em]">
+              <span className="hero-word inline-block text-slate-600 mr-[0.25em]">WITH</span>
+              <span className="hero-word inline-block">ARSH ENTERPRISE.</span>
             </span>
-            <span className="hero-word inline-block">HERE.</span>
           </h1>
 
-          {/* Subheading */}
-          <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed font-normal">
-            Experience next-generation urban transport at Kolkata&apos;s premier multi-brand electric scooter destination. Certified range, immediate delivery, and dealership support.
+          {/* Subtitle */}
+          <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-xl leading-relaxed font-normal">
+            Kolkata&apos;s premier multi-brand electric scooter destination. Certified battery ranges, instant test rides, and official warranty support.
           </p>
 
-          {/* Key Quick Badges */}
-          <div className="flex flex-wrap gap-6 pt-2 text-xs font-display font-medium text-slate-300">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-green-brand" />
+          {/* Quick Badges */}
+          <div className="flex flex-wrap gap-4 md:gap-6 text-xs font-display font-semibold text-slate-700 pt-1">
+            <div className="flex items-center gap-2 bg-white/80 border border-slate-200/80 px-3 py-1.5 rounded-full md:p-0 md:bg-transparent md:border-none">
+              <Zap className="w-3.5 h-3.5 text-brand-green shrink-0" />
               <span>{defaultHeroRange}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-blue-light" />
+            <div className="flex items-center gap-2 bg-white/80 border border-slate-200/80 px-3 py-1.5 rounded-full md:p-0 md:bg-transparent md:border-none">
+              <Gauge className="w-3.5 h-3.5 text-brand-blue shrink-0" />
               <span>{defaultHeroSpeed}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-slate-400" />
+            <div className="hidden sm:flex items-center gap-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-slate-500 shrink-0" />
               <span>OFFICIAL WARRANTY</span>
             </div>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-4 pt-4">
-            <Link href="/scooters" className="btn-primary group">
-              <span>DISCOVER SCOOTERS</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          {/* Refined CTA Pill Buttons */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link href="/scooters" className="btn-primary group !py-2.5 !px-6 text-xs">
+              <span>EXPLORE SCOOTERS</span>
+              <ArrowRight className="w-3.5 h-3.5 arrow-icon" />
             </Link>
-            <Link href="/contact" className="btn-ghost">
+            <Link href="/contact" className="btn-secondary !py-2.5 !px-5 text-xs">
               <span>VISIT SHOWROOM</span>
             </Link>
           </div>
         </div>
 
-        {/* Right Column: Hero Product Visual */}
-        <div className="lg:col-span-6 relative flex items-center justify-center">
+        {/* Right Column: Hero Product Visual (45% attention on Mobile) */}
+        <div className="lg:col-span-6 relative flex items-center justify-center pt-2 md:pt-0">
           <div
             ref={scooterImageRef}
-            className="relative w-full max-w-xl lg:max-w-none aspect-[4/3] flex items-center justify-center"
+            className="relative w-full max-w-md lg:max-w-none aspect-[4/3] flex items-center justify-center"
           >
-            {/* Subtle backlight glow behind scooter */}
-            <div className="absolute inset-0 bg-blue-brand/20 rounded-full blur-3xl scale-90 pointer-events-none" />
+            {/* Soft backdrop glow */}
+            <div className="absolute inset-0 bg-blue-100/70 rounded-full blur-2xl md:blur-3xl scale-95 pointer-events-none" />
 
             {/* Scooter Image */}
-            <div className="relative w-full h-full min-h-[320px] sm:min-h-[420px] transition-transform duration-700 hover:scale-[1.02]">
+            <div className="relative w-full h-full min-h-[260px] sm:min-h-[360px] md:min-h-[420px] transition-transform duration-500 hover:scale-[1.02] animate-float">
               <Image
                 src={defaultHeroImage}
                 alt={defaultHeroModel}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.8)]"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain drop-shadow-[0_15px_25px_rgba(13,27,52,0.12)]"
               />
             </div>
 
-            {/* Floating Model Badge overlay */}
-            <div className="absolute bottom-4 left-4 bg-navy/90 border border-slate-800/80 backdrop-blur-md px-4 py-3 shadow-xl flex items-center gap-4">
+            {/* Floating Model Badge */}
+            <div className="absolute bottom-2 left-2 md:bottom-4 md:left-4 bg-white/95 border border-slate-200/90 backdrop-blur-md px-3.5 py-2.5 shadow-card-light flex items-center gap-3 rounded-lg">
               <div>
-                <p className="eyebrow text-slate-400">FEATURED MODEL</p>
-                <p className="font-display text-sm font-bold text-white uppercase">{defaultHeroModel}</p>
+                <span className="eyebrow text-slate-400 text-[8px] md:text-[9px] block">FEATURED MODEL</span>
+                <span className="font-display text-xs md:text-sm font-bold text-darktext uppercase">{defaultHeroModel}</span>
               </div>
               <Link
                 href={featuredScooter ? `/scooters/${featuredScooter.slug}` : '/scooters'}
-                className="text-xs font-display text-blue-light hover:text-white uppercase tracking-wider underline flex items-center gap-1"
+                className="text-[11px] font-display text-brand-blue hover:text-darktext font-bold uppercase tracking-wider underline flex items-center gap-1"
               >
                 <span>VIEW</span>
                 <ArrowRight className="w-3 h-3" />
@@ -209,21 +216,18 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Bottom Animated Scroll Indicator */}
-      <div className="max-w-7xl mx-auto w-full flex justify-between items-end pt-8 border-t border-slate-800/60 text-xs font-display text-slate-400 z-10">
-        <div className="hidden sm:flex items-center gap-4">
+      {/* Bottom Scroll Indicator */}
+      <div className="max-w-7xl mx-auto w-full flex justify-between items-end pt-6 border-t border-slate-200/80 text-[11px] font-display text-slate-500 z-10">
+        <div className="hidden sm:flex items-center gap-3">
           <span>01 / SHOWROOM</span>
-          <span className="w-12 h-[1px] bg-slate-800" />
+          <span className="w-8 h-[1px] bg-slate-300" />
           <span>KOLKATA, WB</span>
         </div>
 
-        {/* Animated Scroll Arrow Line */}
-        <div className="flex flex-col items-center mx-auto sm:mx-0 gap-2 cursor-pointer group">
-          <span className="eyebrow text-[10px] text-slate-400 group-hover:text-white transition-colors">
-            SCROLL TO EXPLORE
-          </span>
-          <div className="w-[1.5px] h-8 bg-slate-800 relative overflow-hidden">
-            <div className="w-full h-full bg-blue-brand animate-scroll-line" />
+        <div className="flex items-center gap-2 mx-auto sm:mx-0 group cursor-pointer">
+          <span className="eyebrow text-[9px] text-slate-400">SCROLL TO EXPLORE</span>
+          <div className="w-[1.5px] h-5 bg-slate-300 relative overflow-hidden">
+            <div className="w-full h-full bg-brand-blue animate-scroll-line" />
           </div>
         </div>
       </div>

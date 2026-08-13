@@ -3,16 +3,16 @@
   "/robots.txt/route": "/robots.txt",
   "/sitemap.xml/route": "/sitemap.xml",
   "/about/page": "/about",
+  "/contact/page": "/contact",
   "/page": "/",
   "/scooters/page": "/scooters",
-  "/contact/page": "/contact",
   "/scooters/[slug]/page": "/scooters/[slug]",
-  "/admin/scooters/[id]/edit/page": "/admin/scooters/[id]/edit",
-  "/admin/enquiries/page": "/admin/enquiries",
   "/admin/brands/page": "/admin/brands",
-  "/admin/scooters/page": "/admin/scooters",
-  "/admin/page": "/admin",
   "/admin/login/page": "/admin/login",
+  "/admin/page": "/admin",
+  "/admin/enquiries/page": "/admin/enquiries",
   "/admin/scooters/new/page": "/admin/scooters/new",
-  "/admin/settings/page": "/admin/settings"
+  "/admin/scooters/[id]/edit/page": "/admin/scooters/[id]/edit",
+  "/admin/settings/page": "/admin/settings",
+  "/admin/scooters/page": "/admin/scooters"
 }

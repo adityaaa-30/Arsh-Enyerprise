@@ -5,19 +5,26 @@
 /* =============================================
    GOOGLE FONTS
    ============================================= */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* =============================================
-   DESIGN TOKENS
+   DESIGN TOKENS (Bright Light-First Canvas)
    ============================================= */
 :root {
   --navy: #07111F;
-  --charcoal: #15171A;
+  --darkblue: #0D1B34;
   --blue: #174EA6;
+  --bluelight: #2563EB;
+  --blueice: #EFF6FF;
   --green: #62C554;
-  --offwhite: #F5F5F0;
-  --softgrey: #E9EAEC;
-  --darktext: #0D1117;
+  --greendark: #2E7D32;
+  --greenpale: #F0FBF0;
+  --offwhite: #F8FAFC;
+  --iceblue: #EEF4F8;
+  --softmint: #F3F7F5;
+  --darktext: #0D1B34;
+  --mutedtext: #475569;
+  --lightborder: #E2E8F0;
   --white: #FFFFFF;
   --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -31,13 +38,13 @@
   }
 
   html {
-    scroll-behavior: auto; /* Lenis handles smooth scroll */
+    scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--offwhite);
+    background-color: var(--white);
     color: var(--darktext);
     font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
@@ -54,6 +61,7 @@
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
+    color: var(--darktext);
   }
 
   img {
@@ -70,10 +78,6 @@
     font-family: 'Space Grotesk', system-ui, sans-serif;
   }
 
-  .text-balance {
-    text-wrap: balance;
-  }
-
   .eyebrow {
     font-family: 'Inter', system-ui, sans-serif;
     font-size: 0.6875rem;
@@ -82,12 +86,12 @@
     text-transform: uppercase;
   }
 
-  /* Clip mask used by GSAP reveal animations */
-  .clip-hidden {
-    clip-path: inset(0 0 100% 0);
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-  .clip-visible {
-    clip-path: inset(0 0 0% 0);
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -98,10 +102,10 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--navy);
+  background: var(--offwhite);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a3a5c;
+  background: #cbd5e1;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -123,70 +127,73 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
 
 /* =============================================
-   SECTION BASE STYLES
-   ============================================= */
-.section-dark {
-  background-color: var(--navy);
-  color: #fff;
-}
-.section-charcoal {
-  background-color: var(--charcoal);
-  color: #fff;
-}
-.section-light {
-  background-color: var(--offwhite);
-  color: var(--darktext);
-}
-.section-white {
-  background-color: #fff;
-  color: var(--darktext);
-}
-.section-blue {
-  background-color: var(--blue);
-  color: #fff;
-}
-
-/* =============================================
-   BUTTON BASE
+   BUTTON STYLES — Premium Pill System
    ============================================= */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   background: var(--blue);
-  color: #fff;
+  color: #ffffff;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
   font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.875rem 2rem;
+  padding: 0.7rem 1.6rem;
   border: none;
-  border-radius: 0;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: background var(--transition-base), transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(23, 78, 166, 0.18);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
-.btn-primary:hover {
-  background: #1a5fc8;
-  transform: translateY(-1px);
-}
-.btn-primary::after {
+.btn-primary::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255,255,255,0.08);
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  border-radius: 9999px;
 }
-.btn-primary:hover::after {
-  opacity: 1;
+.btn-primary:hover {
+  background: #1557b8;
+  transform: scale(1.02);
+  box-shadow: 0 4px 14px rgba(23, 78, 166, 0.28);
+}
+.btn-primary:hover::before {
+  transform: translateX(100%);
+}
+.btn-primary:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--darktext);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.5rem;
+  border: 1.5px solid var(--lightborder);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: rgba(23, 78, 166, 0.04);
+  transform: scale(1.02);
 }
 
 .btn-ghost {
@@ -194,23 +201,69 @@ html.lenis, html.lenis body {
   align-items: center;
   gap: 0.5rem;
   background: transparent;
-  color: currentColor;
+  color: var(--darktext);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
   font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.875rem 2rem;
-  border: 1px solid currentColor;
-  border-radius: 0;
+  padding: 0.65rem 1.5rem;
+  border: 1.5px solid var(--darktext);
+  border-radius: 9999px;
   cursor: pointer;
-  transition: background var(--transition-base), color var(--transition-base);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .btn-ghost:hover {
-  background: currentColor;
+  background: var(--darktext);
+  color: #ffffff;
 }
 
-/* Animated underline for nav links */
+/* Editorial underline CTA */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: color 0.25s ease;
+}
+.btn-editorial::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--blue);
+  transform: scaleX(0.4);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-editorial:hover::after {
+  transform: scaleX(1);
+}
+.btn-editorial:hover {
+  color: var(--darkblue);
+}
+.btn-editorial:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Arrow icon transition helper */
+.arrow-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Nav link underline animation */
 .nav-link {
   position: relative;
 }
@@ -220,26 +273,16 @@ html.lenis, html.lenis body {
   bottom: -2px;
   left: 0;
   width: 0;
-  height: 1px;
-  background: currentColor;
-  transition: width var(--transition-base);
+  height: 2px;
+  background: var(--blue);
+  transition: width 0.25s ease;
 }
 .nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
 }
 
-/* =============================================
-   ADMIN PANEL — Keep legacy colors working
-   ============================================= */
-.admin-shell {
-  background-color: #0B0F17;
-  color: #F8FAFC;
-}
-
-/* =============================================
-   REDUCED MOTION
-   ============================================= */
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

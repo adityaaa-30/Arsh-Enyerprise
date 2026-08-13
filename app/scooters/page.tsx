@@ -54,7 +54,7 @@ export default function ScootersPage() {
     return scooters
       .filter((s) => {
         const term = searchTerm.toLowerCase().trim();
-        const modelStr = s.model_name || s.model || '';
+        const modelStr = s.model || s.model_name || '';
         const brandStr = s.brand_name || '';
 
         const matchesSearch =
@@ -81,23 +81,23 @@ export default function ScootersPage() {
 
   return (
     <div className="min-h-screen bg-offwhite text-darktext">
-      {/* 1. Header (Deep Navy section) */}
-      <section className="bg-navy text-white pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-800">
+      {/* 1. Header (Bright Light-Blue Gradient section) */}
+      <section className="bg-gradient-to-b from-white via-slate-50 to-blue-50/40 text-darktext pt-32 pb-16 px-6 sm:px-8 lg:px-12 border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-green-brand" />
-            <span className="eyebrow text-slate-400">SCOOTER CATALOGUE</span>
+            <span className="w-8 h-[2px] bg-brand-green" />
+            <span className="eyebrow text-slate-500">SCOOTER CATALOGUE</span>
           </div>
-          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-white">
-            EXPLORE THE LINEUP.
+          <h1 className="font-display text-display-xl font-bold uppercase tracking-tight text-darktext">
+            EXPLORE OUR SCOOTERS.
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-2xl font-normal">
+          <p className="text-slate-600 text-base sm:text-lg max-w-2xl font-normal">
             Browse Kolkata&apos;s complete multi-brand electric scooter inventory. Compare certified range, top speed, battery specs, and check live showroom availability.
           </p>
         </div>
       </section>
 
-      {/* 2. Main Catalogue & Filters (Off-White section) */}
+      {/* 2. Main Catalogue & Filters */}
       <section className="py-16 px-6 sm:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-8">
           
@@ -118,7 +118,7 @@ export default function ScootersPage() {
           />
 
           {/* Results Summary Bar */}
-          <div className="flex items-center justify-between text-xs font-display text-slate-500 border-b border-slate-300 pb-4">
+          <div className="flex items-center justify-between text-xs font-display text-slate-500 border-b border-slate-200 pb-4">
             <span>
               SHOWING <strong className="text-darktext">{filteredScooters.length}</strong> OF{' '}
               <strong className="text-darktext">{scooters.length}</strong> VEHICLES
@@ -126,7 +126,7 @@ export default function ScootersPage() {
             {(searchTerm || selectedBrand || stockFilter !== 'ALL' || maxPrice < 250000) && (
               <button
                 onClick={resetFilters}
-                className="text-blue-brand hover:underline font-bold uppercase tracking-wider"
+                className="text-brand-blue hover:underline font-bold uppercase tracking-wider"
               >
                 RESET FILTERS ×
               </button>
@@ -147,7 +147,7 @@ export default function ScootersPage() {
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center bg-white border border-slate-200 space-y-4 max-w-md mx-auto p-8">
+            <div className="py-20 text-center bg-white border border-slate-200 space-y-4 max-w-md mx-auto p-8 shadow-card-light">
               <Layers className="w-8 h-8 text-slate-400 mx-auto" />
               <h3 className="font-display text-lg font-bold uppercase text-darktext">
                 NO VEHICLES MATCH CRITERIA

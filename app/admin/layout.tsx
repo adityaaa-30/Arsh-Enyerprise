@@ -38,9 +38,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-brand-dark flex items-center justify-center text-slate-400 text-sm">
-        <div className="flex items-center gap-3 bg-brand-card p-6 rounded-2xl border border-slate-800 animate-pulse">
-          <div className="w-5 h-5 border-2 border-brand-green border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#F6F9FC] flex items-center justify-center text-[#64748B] text-sm">
+        <div className="flex items-center gap-3 bg-white p-6 rounded-2xl border border-[#D9E2EC] shadow-sm animate-pulse">
+          <div className="w-5 h-5 border-2 border-[#42C95A] border-t-transparent rounded-full animate-spin" />
           <span>Verifying Admin Portal Access...</span>
         </div>
       </div>
@@ -49,16 +49,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-brand-dark flex items-center justify-center p-4">
-        <div className="bg-brand-card p-8 rounded-3xl border border-slate-800 text-center space-y-4 max-w-sm">
+      <div className="min-h-screen bg-[#F6F9FC] flex items-center justify-center p-4">
+        <div className="bg-white p-8 rounded-3xl border border-[#D9E2EC] shadow-md text-center space-y-4 max-w-sm">
           <ShieldAlert className="w-12 h-12 text-rose-500 mx-auto" />
-          <h2 className="text-xl font-bold text-white">Access Restricted</h2>
-          <p className="text-xs text-slate-400">Please sign in with administrator credentials to view the CMS.</p>
+          <h2 className="text-xl font-bold text-[#0F1B35]">Access Restricted</h2>
+          <p className="text-xs text-[#64748B]">Please sign in with administrator credentials to view the CMS.</p>
           <button
             onClick={() => router.push('/admin/login')}
-            className="w-full bg-brand-green text-brand-dark font-bold text-xs py-3 rounded-xl"
+            className="w-full bg-[#42C95A] hover:bg-[#3bb850] text-white font-bold text-xs py-3 rounded-xl transition-all"
           >
-            Go To Login
+            Go to Admin Login
           </button>
         </div>
       </div>
@@ -66,9 +66,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen bg-brand-dark flex flex-col lg:flex-row text-slate-100">
+    <div className="min-h-screen bg-[#F6F9FC] text-[#0F1B35] flex flex-col lg:flex-row">
       <AdminSidebar />
-      <main className="flex-1 p-4 sm:p-8 overflow-y-auto">{children}</main>
+      <main className="flex-1 p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto w-full">
+        {children}
+      </main>
     </div>
   );
 }

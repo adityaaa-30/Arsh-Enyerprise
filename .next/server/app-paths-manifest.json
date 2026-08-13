@@ -3,16 +3,16 @@
   "/robots.txt/route": "app/robots.txt/route.js",
   "/sitemap.xml/route": "app/sitemap.xml/route.js",
   "/about/page": "app/about/page.js",
+  "/contact/page": "app/contact/page.js",
   "/page": "app/page.js",
   "/scooters/page": "app/scooters/page.js",
-  "/contact/page": "app/contact/page.js",
   "/scooters/[slug]/page": "app/scooters/[slug]/page.js",
-  "/admin/scooters/[id]/edit/page": "app/admin/scooters/[id]/edit/page.js",
-  "/admin/enquiries/page": "app/admin/enquiries/page.js",
   "/admin/brands/page": "app/admin/brands/page.js",
-  "/admin/scooters/page": "app/admin/scooters/page.js",
-  "/admin/page": "app/admin/page.js",
   "/admin/login/page": "app/admin/login/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/admin/enquiries/page": "app/admin/enquiries/page.js",
   "/admin/scooters/new/page": "app/admin/scooters/new/page.js",
-  "/admin/settings/page": "app/admin/settings/page.js"
+  "/admin/scooters/[id]/edit/page": "app/admin/scooters/[id]/edit/page.js",
+  "/admin/settings/page": "app/admin/settings/page.js",
+  "/admin/scooters/page": "app/admin/scooters/page.js"
 }

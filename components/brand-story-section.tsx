@@ -10,7 +10,7 @@ export function BrandStorySection() {
       title: 'SMART',
       subtitle: 'INTELLIGENT RIDE TELEMATICS',
       description:
-        'Touchscreen displays, turn-by-turn navigation, smartphone connectivity, and remote security diagnostics engineered for the modern commuter.',
+        'Touchscreen displays, turn-by-turn navigation, smartphone connectivity, and remote security diagnostics.',
       icon: Cpu,
     },
     {
@@ -18,7 +18,7 @@ export function BrandStorySection() {
       title: 'EFFICIENT',
       subtitle: 'ULTRA-LOW RUNNING COST',
       description:
-        'Substantially reduce daily commuting expenditure. High-efficiency lithium-ion battery packs offering certified real-world range.',
+        'Substantially reduce daily commuting expenditure with high-efficiency certified battery packs.',
       icon: Zap,
     },
     {
@@ -26,7 +26,7 @@ export function BrandStorySection() {
       title: 'RELIABLE',
       subtitle: 'DEALERSHIP WARRANTY & SUPPORT',
       description:
-        'Authorized brand partnerships ensuring direct manufacturer warranty, genuine spare parts, and dedicated local service assistance.',
+        'Authorized partnerships ensuring direct manufacturer warranty, genuine spare parts, and local Kolkata support.',
       icon: ShieldCheck,
     },
     {
@@ -34,50 +34,52 @@ export function BrandStorySection() {
       title: 'ADAPTIVE',
       subtitle: 'BUILT FOR EVERYDAY ROADS',
       description:
-        'Superior suspension, high ground clearance, and robust build quality tested to comfortably handle varied urban road conditions.',
+        'Superior suspension, high ground clearance, and robust build quality tested for varied road conditions.',
       icon: Navigation,
     },
   ];
 
   return (
-    <section className="bg-charcoal text-white py-28 px-6 sm:px-8 lg:px-12 border-t border-slate-800">
-      <div className="max-w-7xl mx-auto space-y-20">
+    <section className="bg-white text-darktext py-16 md:py-28 px-5 sm:px-8 lg:px-12 border-t border-slate-200/80 overflow-hidden">
+      <div className="max-w-7xl mx-auto space-y-12 md:space-y-20">
         
         {/* Section Header */}
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[2px] bg-green-brand" />
-            <span className="eyebrow text-slate-400">DISCOVER THE DIFFERENCE</span>
+        <div className="max-w-3xl space-y-4">
+          <div className="inline-flex items-center gap-2.5">
+            <span className="w-6 md:w-8 h-[2px] bg-brand-green" />
+            <span className="eyebrow text-slate-500 text-[10px] md:text-xs">DISCOVER THE DIFFERENCE</span>
           </div>
-          <h2 className="font-display text-display-xl font-bold tracking-tight uppercase text-white">
-            MORE THAN A SCOOTER.
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-display-xl font-bold tracking-tight uppercase text-darktext leading-[0.98]">
+            <span className="block md:inline">MORE THAN </span>
+            <span className="block md:inline text-brand-blue">JUST </span>
+            <span className="block md:inline">A RIDE.</span>
           </h2>
-          <p className="text-slate-300 text-lg leading-relaxed font-normal">
+          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed font-normal pt-1">
             Arsh Enterprise brings Kolkata the finest multi-brand electric two-wheelers. We combine transparent pricing, certified technical specifications, and end-to-end customer support.
           </p>
         </div>
 
-        {/* 4 Pillars Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* 4 Pillars Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-8">
           {pillars.map((item) => {
             const IconComponent = item.icon;
             return (
               <div
                 key={item.num}
-                className="bg-navy border border-slate-800 p-8 space-y-6 flex flex-col justify-between group hover:border-blue-brand/80 transition-all duration-300"
+                className="bg-offwhite border border-slate-200/90 rounded-xl p-6 space-y-4 flex flex-col justify-between group hover:border-brand-blue transition-all duration-300 shadow-card-light"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between text-slate-500">
-                    <span className="font-display text-xs font-bold text-slate-400">{item.num}</span>
-                    <IconComponent className="w-5 h-5 text-blue-light group-hover:text-green-brand transition-colors" />
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-slate-400">
+                    <span className="font-display text-xs font-bold text-brand-blue">{item.num}</span>
+                    <IconComponent className="w-5 h-5 text-brand-blue group-hover:text-brand-green transition-colors" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-display text-2xl font-bold uppercase text-white tracking-wide">
+                    <h3 className="font-display text-xl font-bold uppercase text-darktext tracking-wide">
                       {item.title}
                     </h3>
-                    <p className="eyebrow text-[10px] text-slate-400">{item.subtitle}</p>
+                    <p className="eyebrow text-[9px] text-slate-500">{item.subtitle}</p>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed pt-2 border-t border-slate-800/80">
+                  <p className="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-200">
                     {item.description}
                   </p>
                 </div>

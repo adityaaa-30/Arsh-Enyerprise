@@ -1,5 +1,4 @@
 import React from 'react';
-import Image from 'next/image';
 
 interface LogoProps {
   className?: string;
@@ -20,6 +19,8 @@ export function Logo({ className = '', variant = 'full', size = 'md' }: LogoProp
     lg: 'h-14',
   };
 
+  const isDark = variant === 'dark';
+
   return (
     <div className={`inline-flex items-center gap-2 select-none ${className}`}>
       <div className={`relative flex items-center justify-center bg-white p-1 rounded-lg shadow-sm border border-slate-200/80 ${containerHeights[size]}`}>
@@ -34,14 +35,14 @@ export function Logo({ className = '', variant = 'full', size = 'md' }: LogoProp
       {variant !== 'icon' && (
         <div className="flex flex-col leading-none">
           <div className="flex items-center gap-1 font-display font-extrabold text-base sm:text-lg tracking-tight">
-            <span className={variant === 'light' ? 'text-darktext' : 'text-white'}>
+            <span className={isDark ? 'text-white' : 'text-darktext'}>
               ARSH
             </span>
-            <span className="text-blue-light">
+            <span className={isDark ? 'text-[#3B82F6]' : 'text-brand-blue'}>
               ENTERPRISE
             </span>
           </div>
-          <span className="eyebrow text-[9px] text-green-brand tracking-widest mt-0.5">
+          <span className={`eyebrow text-[9px] tracking-widest mt-0.5 ${isDark ? 'text-[#42C95A]' : 'text-brand-greenDark'}`}>
             ELECTRIC MOBILITY
           </span>
         </div>

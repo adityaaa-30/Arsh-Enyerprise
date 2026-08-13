@@ -8,6 +8,11 @@ export interface Brand {
   created_at: string;
 }
 
+export interface ScooterSpec {
+  label: string;
+  value: string;
+}
+
 export interface Scooter {
   id: string;
   brand_id: string;
@@ -36,6 +41,7 @@ export interface Scooter {
   suspension?: string;
   warranty?: string;
   storage_capacity?: string;
+  specs?: ScooterSpec[];
   features: string[];
   colours: string[];
   main_image: string;

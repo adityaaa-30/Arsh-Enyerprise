@@ -32,19 +32,19 @@ export default function EditScooterPage() {
   if (loading) {
     return (
       <div className="p-8 max-w-5xl mx-auto space-y-4">
-        <div className="h-96 rounded-3xl bg-slate-900/60 animate-pulse border border-slate-800" />
+        <div className="h-96 rounded-3xl bg-slate-100 animate-pulse border border-[#D9E2EC]" />
       </div>
     );
   }
 
   if (!scooter) {
     return (
-      <div className="p-8 max-w-md mx-auto text-center space-y-4 text-white">
-        <h2 className="text-xl font-bold">Scooter Not Found</h2>
-        <p className="text-xs text-slate-400">The requested scooter record could not be found.</p>
+      <div className="p-8 max-w-md mx-auto text-center space-y-4">
+        <h2 className="text-xl font-bold text-[#0F1B35]">Scooter Not Found</h2>
+        <p className="text-xs text-[#64748B]">The requested scooter record could not be found.</p>
         <Link
           href="/admin/scooters"
-          className="inline-flex items-center gap-2 bg-brand-green text-brand-dark font-bold text-xs px-4 py-2.5 rounded-xl"
+          className="inline-flex items-center gap-2 bg-[#42C95A] text-white font-bold text-xs px-4 py-2.5 rounded-xl"
         >
           <ChevronLeft className="w-4 h-4" />
           Back to Scooters
@@ -55,16 +55,16 @@ export default function EditScooterPage() {
 
   return (
     <div className="space-y-6 pb-12">
-      <div className="flex items-center gap-4 border-b border-slate-800 pb-4">
+      <div className="flex items-center gap-4 border-b border-[#D9E2EC] pb-6">
         <Link
           href="/admin/scooters"
-          className="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+          className="p-2 rounded-xl bg-white text-[#64748B] hover:text-[#0F1B35] border border-[#D9E2EC] shadow-sm"
         >
           <ChevronLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black text-white">Edit Scooter: {scooter.model}</h1>
-          <p className="text-xs text-slate-400">Modify scooter details, update stock status or edit specs.</p>
+          <h1 className="text-2xl font-black text-[#0F1B35]">Edit Scooter: {scooter.model}</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">Modify scooter details, update stock status or edit specs.</p>
         </div>
       </div>
 

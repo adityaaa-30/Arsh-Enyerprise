@@ -61,19 +61,21 @@ export default function AdminScootersPage() {
 
   const handleToggleFeatured = async (id: string, currentFeatured: boolean) => {
     try {
-      await saveScooter({ id, featured: !currentFeatured });
-      showToast(`Scooter ${!currentFeatured ? 'marked as Featured' : 'unfeatured'}`, 'info');
+      const scooter = scooters.find((s) => s.id === id);
+      if (!scooter) return;
+      await saveScooter({ ...scooter, featured: !currentFeatured, is_featured: !currentFeatured });
+      showToast(`Scooter ${!currentFeatured ? 'marked as Featured' : 'unfeatured'}`, 'success');
       loadData();
     } catch (err) {
       console.error(err);
-      showToast('Failed to update featured state', 'error');
+      showToast('Failed to update featured status', 'error');
     }
   };
 
   const handleDuplicate = async (id: string) => {
     try {
-      const copied = await duplicateScooter(id);
-      showToast(`Duplicated as "${copied.model}"`, 'success');
+      await duplicateScooter(id);
+      showToast('Scooter duplicated successfully!', 'success');
       loadData();
     } catch (err) {
       console.error(err);
@@ -85,7 +87,7 @@ export default function AdminScootersPage() {
     if (!deleteModalId) return;
     try {
       await deleteScooter(deleteModalId);
-      showToast('Scooter deleted permanently', 'success');
+      showToast('Scooter deleted from inventory', 'info');
       setDeleteModalId(null);
       loadData();
     } catch (err) {
@@ -95,37 +97,39 @@ export default function AdminScootersPage() {
   };
 
   const filteredScooters = scooters.filter((s) => {
-    const term = searchTerm.toLowerCase();
+    const term = searchTerm.toLowerCase().trim();
     return (
-      s.model.toLowerCase().includes(term) ||
-      (s.brand_name && s.brand_name.toLowerCase().includes(term))
+      !term ||
+      s.model?.toLowerCase().includes(term) ||
+      s.brand_name?.toLowerCase().includes(term) ||
+      s.slug?.toLowerCase().includes(term)
     );
   });
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9E2EC] pb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0F1B35]">
             Scooter Inventory Catalogue
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Manage scooters, toggle stock availability, edit specifications, or add new arrivals.
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-medium">
+            Manage showroom vehicles, stock status, pricing, and homepage featuring.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={loadData}
-            className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
+            className="p-2.5 rounded-xl bg-white border border-[#D9E2EC] text-[#64748B] hover:text-[#0F1B35] shadow-sm"
             title="Refresh List"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
           <Link
             href="/admin/scooters/new"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-brand-green to-emerald-500 text-brand-dark font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-glow hover:brightness-110"
+            className="inline-flex items-center gap-2 bg-[#42C95A] hover:bg-[#3bb850] text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition-all"
           >
             <PlusCircle className="w-4 h-4" />
             <span>+ Add New Scooter</span>
@@ -133,71 +137,91 @@ export default function AdminScootersPage() {
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="relative max-w-md">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-        <input
-          type="text"
-          placeholder="Search by brand or model name..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-slate-900 border border-slate-700/80 rounded-xl pl-11 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-green"
-        />
+      {/* Controls Bar (Search) */}
+      <div className="bg-white border border-[#D9E2EC] rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+        <div className="relative w-full sm:w-96">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+          <input
+            type="text"
+            placeholder="Search by model, brand or slug..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full bg-white border border-[#D9E2EC] rounded-xl pl-11 pr-4 py-2.5 text-xs text-[#0F1B35] placeholder-[#94A3B8] focus:outline-none focus:border-[#42C95A] focus:ring-1 focus:ring-[#42C95A]"
+          />
+        </div>
+
+        <div className="text-xs font-bold text-[#64748B]">
+          SHOWING <span className="text-[#0F1B35]">{filteredScooters.length}</span> VEHICLES
+        </div>
       </div>
 
-      {/* Inventory Table */}
-      <div className="bg-brand-card/90 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+      {/* INVENTORY TABLE */}
+      <div className="bg-white border border-[#D9E2EC] rounded-3xl overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-bold uppercase tracking-wider">
-                <th className="p-4">Scooter</th>
+              <tr className="bg-[#17233F] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                <th className="p-4 pl-6">Model & Image</th>
                 <th className="p-4">Brand</th>
                 <th className="p-4">Price</th>
                 <th className="p-4">Stock Status</th>
-                <th className="p-4">Featured</th>
+                <th className="p-4">Hero Featured</th>
                 <th className="p-4">Last Updated</th>
-                <th className="p-4 text-right">Actions</th>
+                <th className="p-4 text-right pr-6">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
-              {filteredScooters.length > 0 ? (
+            <tbody className="divide-y divide-[#D9E2EC] text-xs">
+              {loading ? (
+                <tr>
+                  <td colSpan={7} className="p-12 text-center text-[#64748B]">
+                    <div className="inline-flex items-center gap-2">
+                      <RefreshCw className="w-4 h-4 animate-spin text-[#42C95A]" />
+                      <span>Loading Inventory Data...</span>
+                    </div>
+                  </td>
+                </tr>
+              ) : filteredScooters.length > 0 ? (
                 filteredScooters.map((scooter) => {
                   const isAvailable = scooter.stock_status === 'AVAILABLE';
+                  const mainImage =
+                    scooter.main_image ||
+                    scooter.images?.[0] ||
+                    'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=80';
+
                   return (
-                    <tr key={scooter.id} className="hover:bg-slate-900/40 transition-colors">
-                      <td className="p-4">
+                    <tr key={scooter.id} className="hover:bg-[#F8FAFC] transition-colors">
+                      <td className="p-4 pl-6">
                         <div className="flex items-center gap-3">
-                          <div className="relative w-12 h-10 rounded-lg overflow-hidden bg-slate-950 border border-slate-800 shrink-0">
+                          <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-[#D9E2EC] shrink-0">
                             <Image
-                              src={scooter.main_image}
+                              src={mainImage}
                               alt={scooter.model}
                               fill
                               className="object-cover"
                             />
                           </div>
                           <div>
-                            <h4 className="font-bold text-white text-sm">{scooter.model}</h4>
-                            <span className="text-[10px] font-mono text-slate-500">/{scooter.slug}</span>
+                            <h4 className="font-extrabold text-[#0F1B35] text-sm">{scooter.model}</h4>
+                            <span className="text-[10px] font-mono text-[#1769D2]">/{scooter.slug}</span>
                           </div>
                         </div>
                       </td>
 
-                      <td className="p-4 font-semibold text-slate-300">
+                      <td className="p-4 font-bold text-[#0F1B35]">
                         {scooter.brand_name || 'Generic'}
                       </td>
 
-                      <td className="p-4 font-extrabold text-white">
+                      <td className="p-4 font-extrabold text-[#238A3D] text-sm">
                         {formatINR(scooter.price)}
                       </td>
 
                       <td className="p-4">
                         <button
                           onClick={() => handleToggleStock(scooter.id)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold uppercase text-[10px] transition-all ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-extrabold uppercase text-[10px] transition-all ${
                             isAvailable
-                              ? 'bg-emerald-500/20 text-brand-green border border-brand-green/40 hover:bg-emerald-500/30'
-                              : 'bg-rose-500/20 text-rose-400 border border-rose-500/40 hover:bg-rose-500/30'
+                              ? 'bg-[#DCFCE7] text-[#15803D] border border-[#A7E3B7] hover:bg-emerald-200'
+                              : 'bg-[#FEE2E2] text-[#DC2626] border border-rose-200 hover:bg-rose-200'
                           }`}
                         >
                           {isAvailable ? (
@@ -219,24 +243,24 @@ export default function AdminScootersPage() {
                           onClick={() => handleToggleFeatured(scooter.id, scooter.featured)}
                           className={`p-1.5 rounded-lg border transition-colors ${
                             scooter.featured
-                              ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
-                              : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-amber-400'
+                              ? 'bg-amber-100 text-[#D97706] border-amber-300'
+                              : 'bg-slate-100 text-[#94A3B8] border-slate-200 hover:text-[#D97706]'
                           }`}
-                          title="Toggle Featured"
+                          title="Toggle Hero Featured"
                         >
                           <Zap className="w-4 h-4 fill-current" />
                         </button>
                       </td>
 
-                      <td className="p-4 text-slate-400 text-[11px]">
+                      <td className="p-4 text-[#64748B] text-[11px] font-medium">
                         {formatDate(scooter.updated_at || scooter.created_at)}
                       </td>
 
-                      <td className="p-4 text-right">
+                      <td className="p-4 text-right pr-6">
                         <div className="flex items-center justify-end gap-2">
                           <Link
                             href={`/admin/scooters/${scooter.id}/edit`}
-                            className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-brand-green hover:text-brand-dark transition-colors"
+                            className="p-2 rounded-lg bg-[#0F1B35] text-white hover:bg-[#1E293B] transition-colors"
                             title="Edit Scooter"
                           >
                             <Edit className="w-3.5 h-3.5" />
@@ -244,7 +268,7 @@ export default function AdminScootersPage() {
 
                           <button
                             onClick={() => handleDuplicate(scooter.id)}
-                            className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-brand-blue hover:text-white transition-colors"
+                            className="p-2 rounded-lg bg-[#0F1B35] text-white hover:bg-[#1E293B] transition-colors"
                             title="Duplicate Scooter"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -252,7 +276,7 @@ export default function AdminScootersPage() {
 
                           <button
                             onClick={() => setDeleteModalId(scooter.id)}
-                            className="p-2 rounded-lg bg-slate-800 text-slate-400 hover:bg-rose-600 hover:text-white transition-colors"
+                            className="p-2 rounded-lg bg-[#0F1B35] text-rose-400 hover:bg-rose-600 hover:text-white transition-colors"
                             title="Delete Scooter"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -264,8 +288,8 @@ export default function AdminScootersPage() {
                 })
               ) : (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-500">
-                    No scooters found matching search query.
+                  <td colSpan={7} className="p-12 text-center text-[#64748B]">
+                    No scooters found matching search criteria.
                   </td>
                 </tr>
               )}
@@ -274,29 +298,25 @@ export default function AdminScootersPage() {
         </div>
       </div>
 
-      {/* Delete Confirmation Modal */}
+      {/* DELETE CONFIRMATION MODAL */}
       {deleteModalId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-          <div className="bg-brand-card border border-slate-800 rounded-3xl p-6 max-w-md w-full space-y-6 text-white text-center">
-            <div className="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-6 h-6" />
-            </div>
-            <div className="space-y-2">
-              <h3 className="text-xl font-bold">Delete Scooter Permanently?</h3>
-              <p className="text-xs text-slate-400">
-                This action cannot be undone. This scooter will be permanently removed from the public website catalogue.
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-[#D9E2EC] rounded-3xl p-6 max-w-sm w-full space-y-4 text-center shadow-xl">
+            <AlertTriangle className="w-12 h-12 text-rose-500 mx-auto" />
+            <h3 className="text-lg font-bold text-[#0F1B35]">Confirm Scooter Deletion</h3>
+            <p className="text-xs text-[#64748B]">
+              Are you sure you want to delete this scooter from the dealership inventory? This action cannot be undone.
+            </p>
+            <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={() => setDeleteModalId(null)}
-                className="w-1/2 bg-slate-900 text-slate-300 font-bold text-xs py-3 rounded-xl border border-slate-800"
+                className="flex-1 py-2.5 rounded-xl border border-[#D9E2EC] text-xs font-bold text-[#64748B] hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 onClick={handleDeleteConfirm}
-                className="w-1/2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-3 rounded-xl shadow-lg"
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700"
               >
                 Delete Scooter
               </button>
